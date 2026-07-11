@@ -7,7 +7,6 @@ on:
     types:
       - build-blog
 
-
 jobs:
   build:
     name: mkdocs build
