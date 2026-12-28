@@ -12,13 +12,13 @@ jobs:
     name: mkdocs build
     runs-on: ubuntu-latest
     steps:
-      # https://github.com/marketplace/actions/action-github-app-token
+      # https://github.com/marketplace/actions/create-github-app-token
       - name: generate GitHub API token
         id: app-token
-        uses: tibdex/github-app-token@v1.7.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
-          app_id: ${{ secrets.TECHTALES_BOT_GITHUB_APP_ID }}
-          private_key: ${{ secrets.TECHTALES_BOT_GITHUB_PEM }}
+          app-id: ${{ secrets.TECHTALES_BOT_GITHUB_APP_ID }}
+          private-key: ${{ secrets.TECHTALES_BOT_GITHUB_PEM }}
       # https://github.com/marketplace/actions/checkout
       - name: checkout
         uses: actions/checkout@v3.6.0
